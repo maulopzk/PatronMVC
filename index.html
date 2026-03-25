@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rey Enigma</title>
+    <link rel="stylesheet" href=css/style-index.css>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <i class="fas fa-car-mechanic"></i>
+            <h1>ReyEnigma</h1>
+            <p class="tagline">Autopartes</p>
+        </div>
+        
+        <nav class="nav-menu">
+            <button class="nav-item active" data-tab="dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-tab="clientes">
+                <i class="fas fa-users"></i>
+                <span>Clientes</span>
+            </button>
+            <button class="nav-item" data-tab="vehiculos">
+                <i class="fas fa-car"></i>
+                <span>Vehículos</span>
+            </button>
+            <button class="nav-item" data-tab="ordenes">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Órdenes de Trabajo</span>
+            </button>
+            <button class="nav-item" data-tab="detalles">
+                <i class="fas fa-tasks"></i>
+                <span>Detalles de Orden</span>
+            </button>
+            <button class="nav-item" data-tab="repuestos">
+                <i class="fas fa-cog"></i>
+                <span>Repuestos</span>
+            </button>
+            <button class="nav-item" data-tab="empleados">
+                <i class="fas fa-user-tie"></i>
+                <span>Empleados</span>
+            </button>
+            <button class="nav-item" data-tab="cotizaciones">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Cotizaciones</span>
+            </button>
+            
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <div>
+                    <p class="user-name">Administrador</p>
+                    <p class="user-role">Rey Enigma AUTOPARTES</p>
+                </div>
+            </div>
+            <button onclick="cerrarSesion()" title="Cerrar sesión" style="margin-top:10px; width:100%; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); border-radius:8px; padding:8px; color:#fca5a5; cursor:pointer; font-size:13px; display:flex; align-items:center; justify-content:center; gap:6px;"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title">Dashboard</h2>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar...">
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Tab -->
+        <section class="tab-content active" id="dashboard-tab">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-clientes">0</h3>
+                        <p>Total Clientes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-vehiculos">0</h3>
+                        <p>Vehículos Registrados</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="ordenes-activas">0</h3>
+                        <p>Órdenes Activas</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="stock-bajo">0</h3>
+                        <p>Repuestos Stock Bajo</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-chart-bar"></i> Órdenes Recientes</h3>
+                    <div class="recent-orders" id="recent-orders-list">
+                        <p class="empty-state">No hay órdenes recientes</p>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Alertas de Stock</h3>
+                    <div class="stock-alerts" id="stock-alerts-list">
+                        <p class="empty-state">No hay alertas de stock</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clientes Tab -->
+        <section class="tab-content" id="clientes-tab">
+            <div class="tab-header">
+                <h2><i class="fas fa-users"></i> Gestión de Clientes</h2>
+                <button class="btn btn-primary" onclick="app.showModal('cliente-modal')">
+                    <i class="fas fa-plus"></i> Nuevo Cliente
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Teléfono</th>
+                            <th>Email</th>
+                            <th>Dirección</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientes-table-body">
+                        <tr>
+                            <td colspan="7" class="empty-state">No hay clientes registrados</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Vehículos Tab -->
+        <section class="tab-content" id="vehiculos-tab">
+            <div class="tab-header">
+                <h2><i class="fas fa-car"></i> Gestión de Vehículos</h2>
+                <button class="btn btn-primary" onclick="app.showModal('vehiculo-modal')">
+                    <i class="fas fa-plus"></i> Nuevo Vehículo
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Marca</th>
+                            <th>Modelo</th>
+                            <th>Año</th>
+                            <th>Placa</th>
+                            <th>Color</th>
+                            <th>Cliente</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vehiculos-table-body">
+                        <tr>
+                            <td colspan="8" class="empty-state">No hay vehículos registrados</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Órdenes Tab -->
+        <section class="tab-content" id="ordenes-tab">
+            <div class="tab-header">
+                <h2><i class="fas fa-clipboard-list"></i> Órdenes de Trabajo</h2>
+                <button class="btn btn-primary" onclick="app.showModal('orden-modal')">
+                    <i class="fas fa-plus"></i> Nueva Orden
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Vehículo</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Total</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordenes-table-body">
+                        <tr>
+                            <td colspan="7" class="empty-state">No hay órdenes registradas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Detalles Tab -->
+        <section class="tab-content" id="detalles-tab">
+            <div class="tab-header">
+                <h2><i class="fas fa-tasks"></i> Detalles de Órdenes</h2>
+                <button class="btn btn-primary" onclick="app.showModal('detalle-modal')">
+                    <i class="fas fa-plus"></i> Agregar Detalle
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Orden ID</th>
+                            <th>Repuesto ID</th>
+                            <th>Descripción</th>
+                            <th>Cantidad</th>
+                            <th>Precio Unit.</th>
+                            <th>Subtotal</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detalles-table-body">
+                        <tr>
+                            <td colspan="8" class="empty-state">No hay detalles registrados</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Repuestos Tab -->
+        <section class="tab-content" id="repuestos-tab">
+            <div class="tab-header">
+                <h2><i class="fas fa-cog"></i> Inventario de Repuestos</h2>
+                <button class="btn btn-primary" onclick="app.showModal('repuesto-modal')">
+                    <i class="fas fa-plus"></i> Nuevo Repuesto
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Proveedor</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="repuestos-table-body">
+                        <tr>
+                            <td colspan="7" class="empty-state">No hay repuestos registrados</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Empleados Tab -->
+        <section class="tab-content" id="empleados-tab">
+            <div class="tab-header">
+                <h2><i class="fas fa-user-tie"></i> Gestión de Empleados</h2>
+                <button class="btn btn-primary" onclick="app.showModal('empleado-modal')">
+                    <i class="fas fa-plus"></i> Nuevo Empleado
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Puesto</th>
+                            <th>Teléfono</th>
+                            <th>Email</th>
+                            <th>Fecha Ingreso</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="empleados-table-body">
+                        <tr>
+                            <td colspan="8" class="empty-state">No hay empleados registrados</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Cotizaciones Tab -->
+        <section class="tab-content" id="cotizaciones-tab">
+            <div class="tab-header">
+                <h2><i class="fas fa-file-invoice-dollar"></i> Gestión de Cotizaciones</h2>
+                <button class="btn btn-primary" onclick="app.showModal('cotizacion-modal')">
+                    <i class="fas fa-plus"></i> Nueva Cotización
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Vehículo</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Total Estimado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cotizaciones-table-body">
+                        <tr>
+                            <td colspan="7" class="empty-state">No hay cotizaciones registradas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Mecánicos Tab -->
+        <section class="tab-content" id="mecanicos-tab">
+            <div class="tab-header">
+                <h2><i class="fas fa-tools"></i> Asignación de Mecánicos</h2>
+                <button class="btn btn-primary" onclick="app.showModal('mecanico-modal')">
+                    <i class="fas fa-plus"></i> Asignar Mecánico
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Orden ID</th>
+                            <th>Empleado</th>
+                            <th>Rol</th>
+                            <th>Horas Trabajadas</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mecanicos-table-body">
+                        <tr>
+                            <td colspan="6" class="empty-state">No hay asignaciones registradas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    
+    <!-- Cliente Modal -->
+    <div class="modal" id="cliente-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Nuevo Cliente</h3>
+                <button class="close-modal" onclick="app.closeModal('cliente-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="cliente-form" onsubmit="app.guardarCliente(event)">
+                <div class="form-group">
+                    <label>Nombre *</label>
+                    <input type="text" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label>Apellido *</label>
+                    <input type="text" name="apellido" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono *</label>
+                    <input type="tel" name="telefono" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label>Dirección</label>
+                    <textarea name="direccion" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal('cliente-modal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Vehículo Modal -->
+    <div class="modal" id="vehiculo-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-car"></i> Nuevo Vehículo</h3>
+                <button class="close-modal" onclick="app.closeModal('vehiculo-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="vehiculo-form" onsubmit="app.guardarVehiculo(event)">
+                <div class="form-group">
+                    <label>Cliente ID *</label>
+                    <input type="number" name="cliente_id" required>
+                </div>
+                <div class="form-group">
+                    <label>Marca *</label>
+                    <input type="text" name="marca" required>
+                </div>
+                <div class="form-group">
+                    <label>Modelo *</label>
+                    <input type="text" name="modelo" required>
+                </div>
+                <div class="form-group">
+                    <label>Año</label>
+                    <input type="number" name="año" min="1900" max="2099">
+                </div>
+                <div class="form-group">
+                    <label>Placa *</label>
+                    <input type="text" name="placa" required>
+                </div>
+                <div class="form-group">
+                    <label>Color</label>
+                    <input type="text" name="color">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal('vehiculo-modal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Orden Modal -->
+    <div class="modal" id="orden-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-clipboard-list"></i> Nueva Orden de Trabajo</h3>
+                <button class="close-modal" onclick="app.closeModal('orden-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="orden-form" onsubmit="app.guardarOrden(event)">
+                <div class="form-group">
+                    <label>Vehículo ID *</label>
+                    <input type="number" name="vehiculo_id" required>
+                </div>
+                <div class="form-group">
+                    <label>Observaciones</label>
+                    <textarea name="observaciones" rows="4"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal('orden-modal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Detalle Modal -->
+    <div class="modal" id="detalle-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-tasks"></i> Agregar Detalle de Orden</h3>
+                <button class="close-modal" onclick="app.closeModal('detalle-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="detalle-form" onsubmit="app.guardarDetalle(event)">
+                <div class="form-group">
+                    <label>Orden ID *</label>
+                    <input type="number" name="otid" required>
+                </div>
+                <div class="form-group">
+                    <label>Repuesto ID (Opcional)</label>
+                    <input type="number" name="repuesto_id">
+                </div>
+                <div class="form-group">
+                    <label>Descripción del Servicio *</label>
+                    <textarea name="descripcion_servicio" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Cantidad *</label>
+                    <input type="number" name="cantidad" value="1" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Precio Unitario *</label>
+                    <input type="number" name="precio_unitario" step="0.01" value="0.00" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal('detalle-modal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Repuesto Modal -->
+    <div class="modal" id="repuesto-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> Nuevo Repuesto</h3>
+                <button class="close-modal" onclick="app.closeModal('repuesto-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="repuesto-form" onsubmit="app.guardarRepuesto(event)">
+                <div class="form-group">
+                    <label>Nombre *</label>
+                    <input type="text" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea name="descripcion" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Precio *</label>
+                    <input type="number" name="precio" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Stock *</label>
+                    <input type="number" name="stock" value="0" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Proveedor</label>
+                    <input type="text" name="proveedor">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal('repuesto-modal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Empleado Modal -->
+    <div class="modal" id="empleado-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-tie"></i> Nuevo Empleado</h3>
+                <button class="close-modal" onclick="app.closeModal('empleado-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="empleado-form" onsubmit="app.guardarEmpleado(event)">
+                <div class="form-group">
+                    <label>Nombre *</label>
+                    <input type="text" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label>Apellido *</label>
+                    <input type="text" name="apellido" required>
+                </div>
+                <div class="form-group">
+                    <label>Puesto *</label>
+                    <input type="text" name="puesto" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" name="telefono">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal('empleado-modal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cotización Modal -->
+    <div class="modal" id="cotizacion-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-invoice-dollar"></i> Nueva Cotización</h3>
+                <button class="close-modal" onclick="app.closeModal('cotizacion-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="cotizacion-form" onsubmit="app.guardarCotizacion(event)">
+                <div class="form-group">
+                    <label>Cliente ID *</label>
+                    <input type="number" name="cliente_id" required>
+                </div>
+                <div class="form-group">
+                    <label>Vehículo ID *</label>
+                    <input type="number" name="vehiculo_id" required>
+                </div>
+                <div class="form-group">
+                    <label>Total Estimado *</label>
+                    <input type="number" name="total_estimado" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Observaciones</label>
+                    <textarea name="observaciones" rows="4"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal('cotizacion-modal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mecánico Modal -->
+    <div class="modal" id="mecanico-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-tools"></i> Asignar Mecánico</h3>
+                <button class="close-modal" onclick="app.closeModal('mecanico-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="mecanico-form" onsubmit="app.guardarMecanico(event)">
+                <div class="form-group">
+                    <label>Orden ID *</label>
+                    <input type="number" name="otid" required>
+                </div>
+                <div class="form-group">
+                    <label>Empleado ID *</label>
+                    <input type="number" name="empleado_id" required>
+                </div>
+                <div class="form-group">
+                    <label>Rol *</label>
+                    <input type="text" name="rol" required>
+                </div>
+                <div class="form-group">
+                    <label>Horas Trabajadas</label>
+                    <input type="number" name="horas_trabajadas" step="0.5" value="0.0">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal('mecanico-modal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stock Modal -->
+    <div class="modal" id="stock-modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Actualizar Stock</h3>
+                <button class="close-modal" onclick="app.closeModal('stock-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="stock-form" onsubmit="app.actualizarStock(event)">
+                <input type="hidden" name="repuesto_id" id="stock-repuesto-id">
+                <div class="form-group">
+                    <label>Nombre del Repuesto</label>
+                    <input type="text" id="stock-nombre" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Nuevo Stock *</label>
+                    <input type="number" name="stock" id="stock-cantidad" min="0" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="app.closeModal('stock-modal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Actualizar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Operación exitosa</span>
+    </div>
+
+    <script src="js/model.js"></script>
+    <script src="js/view.js"></script>
+    <script src="js/controller.js"></script>
+
+    <script>
+        // Proteger ruta y mostrar datos de sesión (delega al Controller)
+        app.protegerRuta();
+
+        // Cerrar sesión (delega al Controller)
+        function cerrarSesion() { app.logout(); }
+    </script>
+</body>
+</html>
